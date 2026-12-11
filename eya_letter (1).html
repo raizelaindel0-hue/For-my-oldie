@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>somewhere in every tomorrow, there's you.</title>
+<style>
+  :root {
+    --pink: #e9a9c2;
+    --deep: #9c526f;
+    --ink: #624653;
+    --paper: #fffafc;
+    --blush: #fbeaf1;
+    --rose: #d987a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(circle at 10% 12%, #ffffffb8 0 2px, transparent 3px),
+      radial-gradient(circle at 88% 30%, #ffffffa8 0 3px, transparent 4px),
+      linear-gradient(145deg, #f8e2eb, #f4cddd 48%, #fcecf2);
+    background-size: 70px 70px, 100px 100px, auto;
+    padding: 28px 14px 48px;
+  }
+  .page { width: min(760px, 100%); margin: 0 auto; }
+  .intro {
+    min-height: 70vh; display: grid; place-items: center; text-align: center;
+    padding: 24px 12px;
+  }
+  .envelope-wrap { cursor: pointer; border: 0; background: transparent; color: inherit; font: inherit; }
+  .envelope {
+    width: min(280px, 78vw); height: 180px; margin: 22px auto 18px;
+    position: relative; border-radius: 8px; background: #e9a9c2;
+    box-shadow: 0 18px 38px #98516d30; perspective: 800px;
+  }
+  .envelope:before {
+    content: ""; position: absolute; inset: 0;
+    background: #f4c6d8; clip-path: polygon(0 0, 50% 58%, 100% 0);
+    transform-origin: top; transition: transform .85s ease; z-index: 4;
+  }
+  .envelope:after {
+    content: ""; position: absolute; inset: 0;
+    background: #f6d4e1; clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 3;
+  }
+  .envelope .heart {
+    position: absolute; z-index: 5; left: 50%; top: 48%; transform: translate(-50%, -50%);
+    font-size: 30px; transition: opacity .35s ease;
+  }
+  .letter-peek {
+    position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 12px; height: 135px;
+    background: #fffafc; border-radius: 5px; transition: transform .9s ease;
+    display: grid; place-items: center; color: #a65d7a; font: italic 14px Georgia, serif;
+  }
+  .envelope-wrap.opened .envelope:before { transform: rotateX(180deg); z-index: 1; }
+  .envelope-wrap.opened .letter-peek { transform: translateY(-95px); }
+  .envelope-wrap.opened .heart { opacity: 0; }
+  .tap-note { color: #98516d; font: 13px Arial, sans-serif; letter-spacing: .08em; }
+  .letter-content { display: none; opacity: 0; }
+  .letter-content.revealed { display: block; animation: appear 1s ease .2s forwards; }
+  @keyframes appear { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+  .topline {
+    text-align: center; color: var(--deep); letter-spacing: .22em;
+    text-transform: uppercase; font: 11px Arial, sans-serif; margin: 8px 0 18px;
+  }
+  .hero {
+    text-align: center; padding: 34px 18px 28px;
+    border: 1px solid #ffffffb8; border-radius: 28px 28px 8px 8px;
+    background: #fff8fbd9; box-shadow: 0 16px 45px #9c526f1c;
+  }
+  .flowers { font-size: 30px; letter-spacing: 8px; margin-bottom: 12px; }
+  h1 {
+    color: #98516d; font-weight: normal; line-height: 1.16;
+    font-size: clamp(30px, 7vw, 48px); margin: 0 auto 14px; max-width: 600px;
+  }
+  .subtitle { font: italic 15px Georgia, serif; color: #a86e84; }
+  .divider { color: #d58ba7; letter-spacing: 9px; text-align: center; margin: 24px 0; }
+  .letter {
+    background: var(--paper); border: 1px solid #f1d4e0; border-radius: 8px 8px 26px 26px;
+    padding: clamp(24px, 6vw, 54px); box-shadow: 0 18px 50px #8d4d671c;
+    position: relative; overflow: hidden;
+  }
+  .letter:before, .letter:after {
+    content: "✿"; position: absolute; color: #e9b6c9; opacity: .32; font-size: 54px;
+  }
+  .letter:before { top: 10px; right: 17px; transform: rotate(18deg); }
+  .letter:after { bottom: 8px; left: 17px; transform: rotate(-18deg); }
+  .poem { position: relative; z-index: 1; font-size: 17px; line-height: 1.9; white-space: normal; }
+  .poem p { margin: 0 0 19px; }
+  .signature { margin-top: 30px; color: #a65d7a; font-style: italic; }
+  .footer { text-align: center; padding: 26px 12px 0; color: #98516d; }
+  .footer .little { font-size: 25px; margin-bottom: 8px; }
+  .footer p { font: italic 13px Arial, sans-serif; letter-spacing: .04em; }
+  .fries { display: inline-block; margin-left: 5px; font-style: normal; }
+  @media (max-width: 480px) {
+    body { padding: 16px 10px 32px; }
+    .hero { padding: 28px 14px 24px; }
+    .poem { font-size: 16px; line-height: 1.82; }
+    .letter { padding: 25px 21px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="intro" id="intro">
+    <div>
+      <div class="topline">a little something for Eya</div>
+      <div class="flowers" aria-hidden="true">🌷 ♡ 🌷</div>
+      <h1 style="color:#98516d;font-weight:normal;font-size:clamp(28px,7vw,42px);line-height:1.2;">Someone has a letter for you.</h1>
+      <button class="envelope-wrap" id="openLetter" type="button" aria-label="Open your letter">
+        <div class="envelope">
+          <div class="letter-peek">for Eya, with love ♡</div>
+          <div class="heart">♡</div>
+        </div>
+        <div class="tap-note">TAP THE ENVELOPE TO OPEN</div>
+      </button>
+    </div>
+  </section>
+  <section class="letter-content" id="letterContent">
+  <div class="topline">a little something for Eya</div>
+  <header class="hero">
+    <div class="flowers" aria-hidden="true">🌷 ♡ 🌷</div>
+    <h1>somewhere in every tomorrow, there's you.</h1>
+    <div class="subtitle">a letter from your Ringy</div>
+  </header>
+  <div class="divider" aria-hidden="true">♡　✿　♡</div>
+  <article class="letter">
+    <div class="poem">
+      <p>You know, sometimes I still find it funny how I ended up falling for you. Out of all the people I could've met, somehow I met you through Mobile Legends. Imagine that. A game that's supposed to make people angry, lose their sanity, and question their teammates somehow gave me someone I never want to lose. HAHAHAHAHA.</p>
+
+      <p>And now look at me. Writing poems, making websites, finding ways to make you smile. Grabe, ano ba ginawa mo sa akin? I used to just play games, and now I'm out here being a hopeless romantic. This is getting embarrassing. HAHAHAHA.</p>
+
+      <p>But seriously, Eya, I hope you know how much you mean to me. I know I tease you a lot, especially about being older than me. Don't worry, I'll try to be considerate of your old age. Baka kailangan na natin magdala ng maintenance sa dates natin. AHAHAHAHA. Kidding aside, I love the little things that make you, you. Even the things you probably don't think twice about.</p>
+
+      <p>Your name, the way you call me Ringy, your random moments, your sweetness, and even those times when you're being stubborn. I don't think you realize how easily you can make an ordinary day feel a little better just by being part of it.</p>
+
+      <p>And yes, I know you love pink, tulips, and fries. At this point, I think if someone showed me a pink tulip beside a box of fries, I'd immediately think of you. You've practically claimed those things. Wala ka nang kawala sa pink at fries, baby.</p>
+
+      <p>I wish I could explain exactly how I see you, but sometimes words just aren't enough. It's not only about how pretty you are or how much I enjoy talking to you. It's also about the person I get to know beyond all of that. The girl I want to understand, the girl I want to laugh with, the girl I want to comfort when things get difficult.</p>
+
+      <p>I don't want you to feel like you always have to be happy around me. You can be tired, upset, quiet, clingy, makulit, or whatever version of yourself shows up that day. You don't have to pretend everything is okay just to make things easier for me. I want to know you even on the days when you don't know how to explain yourself.</p>
+
+      <p>And baby, I hope you let me grow with you. I'm not going to pretend that I already have everything figured out. I still have a lot to learn, a lot to improve, and a lot of things I want to accomplish. But I have this picture in my head of a future where I can finally give you the things I've always wanted to give you.</p>
+
+      <p>I want to take you on dates without worrying about how much time we have. I want to buy you tulips just because I felt like it. I want to get you fries even when you say you don't want any, only for you to steal mine five minutes later. And don't even try denying it. I already know how this is going to go.</p>
+
+      <p>I want the random grocery trips, the late-night conversations, the stupid arguments about absolutely nothing, and the peaceful moments where we don't even need to do anything special. I want all of those ordinary things with you.</p>
+
+      <p>And maybe one day, when life finally allows me to, I'll stand in front of you with a ring instead of another long message. No more typing paragraphs on my phone, no more trying to find the perfect words, just me, standing there, asking you to spend the rest of your life with me.</p>
+
+      <p>Although knowing you, baka mauna mo pa akong asarin bago ka sumagot. AHAHAHAHA.</p>
+
+      <p>I don't know exactly how everything will turn out, but I know what I'm working towards. I want to become someone who can love you properly, someone you can depend on, someone who makes you feel appreciated without having to ask for it.</p>
+
+      <p>I hope you never question whether you're important to me. You are. More than I probably manage to express sometimes. And if I ever get too caught up in my own world, I hope I never make you feel like you've become a small part of it.</p>
+
+      <p>Because you're not.</p>
+
+      <p>You're someone I want to make room for in every version of my future.</p>
+
+      <p>So, for now, let me keep annoying you, making you laugh, reminding you that you're getting older, and loving you in all the little ways I can.</p>
+
+      <p>And please, don't get too comfortable thinking you're always right just because you're older. Respectfully, I'm still going to argue with you. HAHAHAHAHA.</p>
+
+      <p>I love you, Eya. More than these paragraphs can explain, more than the little website I made could ever show, and more than I probably know how to put into words right now.</p>
+
+      <p>Someday, I hope I won't have to end a letter with "until I call you my wife."</p>
+
+      <p>Because someday, I want that to be what I actually call you.</p>
+
+      <p class="signature">Love,<br>your Ringy. ♡</p>
+    </div>
+  </article>
+  <footer class="footer">
+    <div class="little">🌷　♡　🍟</div>
+    <p>made with love, and probably too many thoughts about you.</p>
+  </footer>
+  </section>
+</main>
+<script>
+  const openButton = document.getElementById("openLetter");
+  const intro = document.getElementById("intro");
+  const letterContent = document.getElementById("letterContent");
+  openButton.addEventListener("click", () => {
+    openButton.classList.add("opened");
+    openButton.disabled = true;
+    window.setTimeout(() => {
+      intro.style.display = "none";
+      letterContent.classList.add("revealed");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1050);
+  });
+</script>
+</body>
+</html>
